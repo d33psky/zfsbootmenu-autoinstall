@@ -335,7 +335,10 @@ EOF
 
 install_live_packages() {
     log "Installing live environment packages"
-    apt-get -yq install debootstrap software-properties-common gdisk
+    ## No software-properties-common here: Debian 13 (trixie) dropped it - the Hetzner rescue
+    ## runs trixie since late 2026 and the install died on it - and the live env never used it
+    ## (add-apt-repository is called nowhere; universe is written straight into the sources).
+    apt-get -yq install debootstrap gdisk
     ## ZFS in the LIVE/rescue env is needed only to CREATE the pool. If it's already
     ## present, USE it and do NOT apt-install a packaged ZFS: on the Hetzner rescue you
     ## pre-run its install_openzfs.sh (the rescue's custom kernel has no matching distro
